@@ -11,3 +11,33 @@ Logic
 - Agar pop ke baad stack empty ho gaya, to closing bracket outermost thi, isliye skip kar diya.
 - End me answer return kar do.
 */
+class Solution {
+public:
+    string removeOuterParentheses(string s) {
+
+        stack<char> st;
+        string ans = "";
+
+        for (int i = 0; i < s.size(); i++) {
+
+            if (s[i] == '(') {
+
+                if (!st.empty()) {
+                    ans += s[i];
+                }
+
+                st.push(s[i]);
+            }
+            else {
+
+                st.pop();
+
+                if (!st.empty()) {
+                    ans += s[i];
+                }
+            }
+        }
+
+        return ans;
+    }
+};
