@@ -11,3 +11,32 @@ Logic
 - Pair nahi mila to current character ko stack me push kar do.
 - End me stack ke characters ko string bana kar return kar do.
 */
+
+class Solution {
+public:
+    string makeGood(string s) {
+
+        stack<char> st;
+
+        for (int i = 0; i < s.size(); i++) {
+
+            if (!st.empty() && abs(st.top() - s[i]) == 32) {
+                st.pop();
+            }
+            else {
+                st.push(s[i]);
+            }
+        }
+
+        string ans = "";
+
+        while (!st.empty()) {
+            ans += st.top();
+            st.pop();
+        }
+
+        reverse(ans.begin(), ans.end());
+
+        return ans;
+    }
+};
