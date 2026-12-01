@@ -1,4 +1,11 @@
 //1700
+/*
+appraoch
+Count the number of students preferring each type of sandwich.
+Serve sandwiches to students based on their preferences.
+Keep track of remaining sandwiches to be served.
+Return the count of remaining sandwiches, representing the number of students unable to eat lunch.
+*/
 #include <vector>
 using namespace std;
 
