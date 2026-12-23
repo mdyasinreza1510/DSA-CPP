@@ -10,3 +10,21 @@ Logic
 - End me ans hi final answer hoga.
 - Isse automatically leftmost removals handle ho jati hain, kyunki hum left se right build kar rahe hote hain.
 */
+class Solution {
+public:
+    string removeOccurrences(string s, string part) {
+       string ans="";
+       for(int i=0;i<s.size();i++)
+       {
+        ans=ans+s[i];
+        if(ans.size() >= part.size())
+        {
+            if(ans.substr(ans.size()-part.size())==part)//index nikal k substring se match krenge agr == to 
+            {
+                ans.erase(ans.size() - part.size());//uss sbstring ko dlt krdenge
+            }
+         }
+       } 
+       return ans;
+    }
+};
